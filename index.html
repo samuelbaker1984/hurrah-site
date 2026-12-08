@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hurrah. · Plan a stag or hen do without the admin</title>
+<meta name="description" content="hurrah. turns your group chat into a costed stag or hen do plan in about a minute, then handles the invites, the money and the bookings. Coming to Google Play and the App Store in January 2027.">
+<meta name="theme-color" content="#5B2EFF">
+<meta property="og:title" content="hurrah. · Big weekend. No admin.">
+<meta property="og:description" content="Plan a stag or hen do from your group chat. Coming to Google Play and the App Store in January 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hurrahapp.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hurrahapp.com/">
+<style>
+@font-face{font-family:'Bricolage';src:url(fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Figtree';src:url(fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--ink:#111014;--muted:#5E5B6B;--line:#E6E4EE;--bg:#F3F2F7;--violet:#5B2EFF;--vt:#EDE8FF;--lime:#D7FF3E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+h1,h2,h3,.d{font-family:'Bricolage','Figtree',sans-serif;font-weight:800;letter-spacing:-.02em;margin:0}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{background:var(--violet);color:#fff;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.mark{width:40px;height:40px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bricolage',sans-serif;font-weight:800;font-size:25px;line-height:1;color:var(--violet)}
+.mark span{color:var(--ink)}
+.word{font-family:'Bricolage',sans-serif;font-weight:800;font-size:25px;letter-spacing:-.5px}
+.word span{color:var(--lime)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:36px 0 64px}
+.hero h1{font-size:clamp(44px,7vw,76px);line-height:.96;letter-spacing:-.04em}
+.hero .lede{font-size:clamp(17px,2vw,20px);color:#E4DCFF;font-weight:500;margin-top:18px;max-width:30ch}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:var(--lime);color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:800;font-size:17px}
+.soon i{width:10px;height:10px;border-radius:5px;background:var(--ink);display:block}
+.free{margin-top:14px;color:#E4DCFF;font-size:15px;font-weight:600}
+.posters{position:relative;height:330px}
+.poster{position:absolute;width:190px;height:262px;border-radius:26px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 22px 40px rgba(25,8,90,.45);color:#fff}
+.poster small{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.85}
+.poster b{font-family:'Bricolage',sans-serif;font-size:27px;line-height:1;letter-spacing:-.02em;margin-top:6px}
+.poster em{font-style:normal;font-weight:700;font-size:14px;margin-top:12px;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 11px;align-self:flex-start}
+.p1{left:8%;top:18px;transform:rotate(-8deg);background:linear-gradient(160deg,#FF8FB1 0%,#FF4D7E 55%,#B0204F 100%)}
+.p2{left:46%;top:46px;transform:rotate(7deg);background:linear-gradient(160deg,#3A3550 0%,#1B1830 60%,#111014 100%)}
+.p2 em{background:var(--lime);color:var(--ink)}
+section{padding:64px 0}
+.k{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+section h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin-top:8px;max-width:22ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;padding:0;list-style:none}
+.step{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line)}
+.num{width:40px;height:40px;border-radius:12px;background:var(--vt);color:var(--violet);display:flex;align-items:center;justify-content:center;font-family:'Bricolage',sans-serif;font-weight:800;font-size:19px}
+.step:nth-child(2) .num,.step:nth-child(4) .num{background:var(--lime);color:var(--ink)}
+.step h3{font-size:21px;margin-top:16px}
+.step p{color:var(--muted);margin-top:6px;font-size:15.5px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.why div{border-top:3px solid var(--violet);padding-top:14px}
+.why b{display:block;font-size:18px}
+.why p{color:var(--muted);margin-top:4px;font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p+p{margin-top:6px}
+@media (max-width:760px){
+ .hero{grid-template-columns:1fr;padding:12px 0 48px;gap:8px}
+ .posters{height:290px;order:-1}
+ .poster{width:160px;height:222px}
+ .p1{left:calc(50% - 168px)}.p2{left:calc(50% - 4px)}
+ .steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}
+ section{padding:48px 0}
+}
+@media (max-width:440px){.steps{grid-template-columns:1fr}.pill{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav class="bar" aria-label="hurrah.">
+   <a class="logo" href="/"><span class="mark" aria-hidden="true">h<span>.</span></span><span class="word">hurrah<span>.</span></span></a>
+   <a class="pill" href="#how">How it works</a>
+  </nav>
+  <div class="hero">
+   <div>
+    <h1>Big weekend.<br>No admin.</h1>
+    <p class="lede">Plan a stag or hen do from your group chat. A costed plan in about a minute, one link for the group, and everyone’s share worked out.</p>
+    <p class="soon"><i aria-hidden="true"></i>Coming to Google Play and the App Store in January 2027</p>
+    <p class="free">Free to plan.</p>
+   </div>
+   <div class="posters" aria-hidden="true">
+    <div class="poster p1"><small>HEN · LISBON</small><b>Emma’s last fling</b><em>3 nights</em></div>
+    <div class="poster p2"><small>STAG · MAJORCA</small><b>Tom’s last stand</b><em>12 going</em></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section id="how">
+  <div class="wrap">
+   <p class="k">How it works</p>
+   <h2>From the first idea to everyone paid up</h2>
+   <ol class="steps">
+    <li class="step"><span class="num">1</span><h3>Tell us the idea</h3><p>Paste your group chat, or just say what you’re thinking: who, where, when, the budget and the must-dos.</p></li>
+    <li class="step"><span class="num">2</span><h3>Get a costed plan</h3><p>A full weekend, day by day, priced per person, with places to stay, eat and go out, in the UK or abroad.</p></li>
+    <li class="step"><span class="num">3</span><h3>Invite the group</h3><p>Share one link. Friends see the plan and their share, pick dates and say yes, with nothing to download.</p></li>
+    <li class="step"><span class="num">4</span><h3>Book, pay, settle up</h3><p>Book the activities and stay, track who’s paid, split bills on the weekend, and settle up in the fewest payments.</p></li>
+   </ol>
+  </div>
+ </section>
+
+ <section style="padding-top:0">
+  <div class="wrap">
+   <p class="k">Why hurrah.</p>
+   <h2>Made for the person who said “I’ll sort it”</h2>
+   <div class="why">
+    <div><b>No spreadsheets</b><p>The plan, the guest list and the money live in one place the whole group can see.</p></div>
+    <div><b>Real prices, per person</b><p>Every plan shows what each person pays, with flights included if you want them.</p></div>
+    <div><b>Fair to everyone</b><p>Decide whether the stag or hen goes free, and everyone’s share updates in an instant.</p></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="row">
+   <div>
+    <p><b style="color:var(--ink)">hurrah.</b> · Stag and hen dos, without the admin. Made in the UK.</p>
+    <p>When you book through links in hurrah., we may earn a commission. Your price is the same.</p>
+   </div>
+   <p>© 2026 hurrah.</p>
+  </div>
+ </div>
+</footer>
+</body>
+</html>
