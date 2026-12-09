@@ -50,7 +50,7 @@ section h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin-top:8px;max-wi
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;padding:0;list-style:none}
 .step{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line)}
 .num{width:40px;height:40px;border-radius:12px;background:var(--vt);color:var(--violet);display:flex;align-items:center;justify-content:center;font-family:'Bricolage',sans-serif;font-weight:800;font-size:19px}
-.step:nth-child(2) .num,.step:nth-child(4) .num{background:var(--lime);color:var(--ink)}
+.step:nth-child(even) .num{background:var(--lime);color:var(--ink)}
 .step h3{font-size:21px;margin-top:16px}
 .step p{color:var(--muted);margin-top:6px;font-size:15.5px}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
@@ -81,7 +81,7 @@ footer p+p{margin-top:6px}
   <div class="hero">
    <div>
     <h1>Big weekend.<br>No admin.</h1>
-    <p class="lede">Plan a stag or hen do from your group chat. A costed plan in about a minute, one link for the group, and everyone’s share worked out.</p>
+    <p class="lede">Paste in your group chat. Get the whole weekend planned and priced in a minute. Friends pick the dates and pay you from one link.</p>
     <p class="soon"><i aria-hidden="true"></i>Coming to Google Play and the App Store in January 2027</p>
     <p class="free">Free to plan.</p>
    </div>
@@ -99,10 +99,14 @@ footer p+p{margin-top:6px}
    <p class="k">How it works</p>
    <h2>From the first idea to everyone paid up</h2>
    <ol class="steps">
-    <li class="step"><span class="num">1</span><h3>Tell us the idea</h3><p>Paste your group chat, or just say what you’re thinking: who, where, when, the budget and the must-dos.</p></li>
-    <li class="step"><span class="num">2</span><h3>Get a costed plan</h3><p>A full weekend, day by day, priced per person, with places to stay, eat and go out, in the UK or abroad.</p></li>
-    <li class="step"><span class="num">3</span><h3>Invite the group</h3><p>Share one link. Friends see the plan and their share, pick dates and say yes, with nothing to download.</p></li>
-    <li class="step"><span class="num">4</span><h3>Book, pay, settle up</h3><p>Book the activities and stay, track who’s paid, split bills on the weekend, and settle up in the fewest payments.</p></li>
+    <li class="step"><span class="num">1</span><h3>Tell us the idea</h3><p>Paste in your WhatsApp chat, or just describe the weekend: who, where, when, the budget and the must-dos.</p></li>
+    <li class="step"><span class="num">2</span><h3>Get a costed plan</h3><p>A full weekend, day by day, with places to stay, eat and go out, priced per person. Swap anything and the price updates.</p></li>
+    <li class="step"><span class="num">3</span><h3>Pick dates and invite</h3><p>Offer a few weekends and share one link. Friends see the plan and their share, and say which dates work.</p></li>
+    <li class="step"><span class="num">4</span><h3>Lock the guest list</h3><p>Confirm who’s coming and whether the stag or hen pays their way. Everyone’s share is set.</p></li>
+    <li class="step"><span class="num">5</span><h3>Book everything</h3><p>We email the places for you and read their replies, in any language. You approve each booking.</p></li>
+    <li class="step"><span class="num">6</span><h3>Collect the money</h3><p>Friends see what they owe and when, and pay you directly. You can see who’s paid at a glance.</p></li>
+    <li class="step"><span class="num">7</span><h3>Enjoy the trip</h3><p>The plan on everyone’s phone, a kitty for rounds and taxis, and bills split as you go.</p></li>
+    <li class="step"><span class="num">8</span><h3>Settle up</h3><p>On the last day, the app works out the fewest payments to clear every balance.</p></li>
    </ol>
   </div>
  </section>
