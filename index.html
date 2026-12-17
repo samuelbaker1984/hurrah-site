@@ -58,6 +58,29 @@ section h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin-top:8px;max-wi
 .why div{border-top:3px solid var(--violet);padding-top:14px}
 .why b{display:block;font-size:18px}
 .why p{color:var(--muted);margin-top:4px;font-size:15.5px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px;padding:0;list-style:none}
+.shot figure{margin:0}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:390/844;border-radius:28px;border:6px solid var(--ink);background:#fff;box-shadow:0 18px 36px rgba(25,8,90,.18)}
+.shot figcaption{margin-top:14px}
+.shot b{display:block;font-size:18px}
+.shot p{color:var(--muted);margin-top:4px;font-size:15.5px}
+.note{color:var(--muted);font-size:14px;margin-top:22px}
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.plan div{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line)}
+.plan b{display:block;font-size:19px;font-family:'Bricolage','Figtree',sans-serif;letter-spacing:-.01em}
+.plan p{color:var(--muted);margin-top:6px;font-size:15.5px}
+.partner{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;margin-top:30px}
+.partner ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.partner li{border-top:3px solid var(--violet);padding-top:12px}
+.partner li b{display:block;font-size:18px}
+.partner li p{color:var(--muted);margin-top:4px;font-size:15.5px}
+.offer{background:#fff;border-radius:22px;padding:20px;border:1px solid var(--line)}
+.offer .k{display:block;margin-bottom:10px}
+.btnmock{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:18px;padding:14px 16px}
+.btnmock i{width:38px;height:38px;border-radius:12px;background:var(--vt);color:var(--violet);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;flex:none}
+.btnmock b{display:block}
+.btnmock span{color:var(--muted);font-size:14.5px}
+.com{color:var(--muted);font-size:13px;margin-top:8px}
 footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
 footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer p+p{margin-top:6px}
@@ -67,9 +90,12 @@ footer p+p{margin-top:6px}
  .poster{width:160px;height:222px}
  .p1{left:calc(50% - 168px)}.p2{left:calc(50% - 4px)}
  .steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}
+ .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:-22px;margin-right:-22px;padding:4px 22px 18px}
+ .shot{flex:0 0 72%;scroll-snap-align:center}
+ .plan{grid-template-columns:1fr 1fr}.partner{grid-template-columns:1fr}
  section{padding:48px 0}
 }
-@media (max-width:440px){.steps{grid-template-columns:1fr}.pill{display:none}}
+@media (max-width:440px){.steps{grid-template-columns:1fr}.plan{grid-template-columns:1fr}.pill{display:none}}
 </style>
 </head>
 <body>
@@ -77,7 +103,7 @@ footer p+p{margin-top:6px}
  <div class="wrap">
   <nav class="bar" aria-label="hurrah.">
    <a class="logo" href="/"><span class="mark" aria-hidden="true">h<span>.</span></span><span class="word">hurrah<span>.</span></span></a>
-   <a class="pill" href="#how">How it works</a>
+   <a class="pill" href="#app">See the app</a>
   </nav>
   <div class="hero">
    <div>
@@ -105,6 +131,52 @@ footer p+p{margin-top:6px}
     <li class="step"><span class="num">3</span><h3>Book and collect the money</h3><p>The app emails the places for you (Free emails the first, Premium emails them all). Each friend sees what they owe and by when, and pays you directly.</p></li>
     <li class="step"><span class="num">4</span><h3>On the trip, and after</h3><p>Everyone has the plan on their phone, with a kitty and shared bills. From the last day, the app works out who owes whom.</p></li>
    </ol>
+  </div>
+ </section>
+
+ <section id="app">
+  <div class="wrap">
+   <p class="k">See the app</p>
+   <h2>From a few lines to a costed plan</h2>
+   <ul class="shots">
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-brief-sm.webp 390w, img/app-brief.webp 780w" sizes="72vw"><img src="img/app-brief.webp" width="390" height="844" loading="lazy" decoding="async" alt="The app’s first screen: a typed brief for a hen do in Lisbon, with who, people, where, when, budget and must-dos picked out underneath"></picture><figcaption><b>Describe the weekend</b><p>Type it how you’d say it, or add your WhatsApp chat. The app picks out who’s going, where, when, the budget and the must-dos.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-plan-sm.webp 390w, img/app-plan.webp 780w" sizes="72vw"><img src="img/app-plan.webp" width="390" height="844" loading="lazy" decoding="async" alt="The plan screen: Emma’s last fling, Lisbon, 10 people, about £502 each before flights, and a 4-star hotel"></picture><figcaption><b>The price per person</b><p>Every plan shows what each person pays, the place to stay and the cost of each day. Flights can be added once you know them.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-day-sm.webp 390w, img/app-day.webp 780w" sizes="72vw"><img src="img/app-day.webp" width="390" height="844" loading="lazy" decoding="async" alt="A day in the plan: a free morning, a cooking class and a port wine tasting, each with its price"></picture><figcaption><b>Day by day</b><p>Each day lists what’s on, from free things nearby to activities you can book. Tap anything to swap it, remove it or move it.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-partner-sm.webp 390w, img/app-partner.webp 780w" sizes="72vw"><img src="img/app-partner.webp" width="390" height="844" loading="lazy" decoding="async" alt="An activity’s page in the plan, with a Book on Viator button and the line: We may earn a commission. Your price is the same."></picture><figcaption><b>Book with our partners</b><p>Where a partner sells it, the plan shows its button and price. You book on the partner’s own site.</p></figcaption></figure></li>
+   </ul>
+   <p class="note">Screens from the app, showing an example plan. The names, prices and ratings in it are examples.</p>
+  </div>
+ </section>
+
+ <section style="padding-top:0">
+  <div class="wrap">
+   <p class="k">What’s in a plan</p>
+   <h2>Everything for the weekend, with a price on it</h2>
+   <div class="plan">
+    <div><b>Things to do</b><p>Your must-dos first, then activities that suit the group and the budget, and free things the place is known for.</p></div>
+    <div><b>A place to stay</b><p>Somewhere that fits the group and the budget: a hotel, an apartment or a hostel, with a guide price for your dates.</p></div>
+    <div><b>The cost per person</b><p>What each person pays for the stay, the activities, meals and nights out. Flights can be added once they’re chosen.</p></div>
+    <div><b>Day by day</b><p>Each day planned around when you arrive and leave, with dinners and a night out in the evenings.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section style="padding-top:0">
+  <div class="wrap">
+   <p class="k">Partner offers</p>
+   <h2>How booking works</h2>
+   <div class="partner">
+    <ul>
+     <li><b>You book with the partner</b><p>When an activity or event is sold by one of our partners, such as Viator or Skiddle, the plan shows a button to book it on their site. You pay them, at their price.</p></li>
+     <li><b>We say so under every button</b><p>hurrah. may earn a commission when you book through these buttons. It doesn’t change what you pay, and we say so under every partner button.</p></li>
+     <li><b>Your details stay with you</b><p>Partner links never include your name, or anything that identifies you or your group.</p></li>
+    </ul>
+    <div class="offer" aria-label="How a partner offer looks in a plan">
+     <span class="k">Book it</span>
+     <div class="btnmock"><i aria-hidden="true">★</i><div><b>Book on Viator</b><span>Cooking class with market visit · From £70 · 3 hours</span></div></div>
+     <p class="com">We may earn a commission. Your price is the same.</p>
+    </div>
+   </div>
   </div>
  </section>
 
