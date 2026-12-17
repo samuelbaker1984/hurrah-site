@@ -68,10 +68,6 @@ section h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin-top:8px;max-wi
 .shot b{display:block;font-size:16px;line-height:1.25}
 .shot p{color:var(--muted);margin-top:4px;font-size:14px;line-height:1.45}
 .note{color:var(--muted);font-size:14px;margin-top:22px}
-.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
-.plan div{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line)}
-.plan b{display:block;font-size:19px;font-family:'Bricolage','Figtree',sans-serif;letter-spacing:-.01em}
-.plan p{color:var(--muted);margin-top:6px;font-size:15.5px}
 .partner{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;margin-top:30px}
 .partner ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
 .partner li{border-top:3px solid var(--violet);padding-top:12px}
@@ -96,10 +92,10 @@ footer p+p{margin-top:6px}
  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:-22px;margin-right:-22px;padding:4px 22px 18px}
  .shot{flex:0 0 72%;scroll-snap-align:center}
  .shot img{border-radius:26px;border-width:5px}.shot b{font-size:17px}.shot p{font-size:15px}
- .plan{grid-template-columns:1fr 1fr}.partner{grid-template-columns:1fr}
+ .partner{grid-template-columns:1fr}
  section{padding:48px 0}
 }
-@media (max-width:440px){.steps{grid-template-columns:1fr}.plan{grid-template-columns:1fr}.pill{display:none}}
+@media (max-width:440px){.steps{grid-template-columns:1fr}.pill{display:none}}
 </style>
 </head>
 <body>
@@ -144,26 +140,13 @@ footer p+p{margin-top:6px}
    <h2>Every step, in the app</h2>
    <ul class="shots">
     <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-brief-sm.webp 390w, img/app-brief.webp 780w" sizes="72vw"><img src="img/app-brief.webp" width="390" height="844" loading="lazy" decoding="async" alt="The app’s first screen: a typed brief for a hen do in Lisbon, with who, people, where, when, budget and must-dos picked out underneath"></picture><figcaption><span class="n">1</span><b>Describe the weekend</b><p>Type it how you’d say it, or add your WhatsApp chat. The app picks out who’s going, where, when, the budget and the must-dos.</p></figcaption></figure></li>
-    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-plan-sm.webp 390w, img/app-plan.webp 780w" sizes="72vw"><img src="img/app-plan.webp" width="390" height="844" loading="lazy" decoding="async" alt="The plan screen: Emma’s last fling, Lisbon, 10 people, about £502 each before flights, and a 4-star hotel"></picture><figcaption><span class="n">2</span><b>Get a plan with the price each</b><p>A day-by-day plan with things to do, a place to stay and what each person pays. Change anything you like.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-plan-sm.webp 390w, img/app-plan.webp 780w" sizes="72vw"><img src="img/app-plan.webp" width="390" height="844" loading="lazy" decoding="async" alt="The plan screen: Emma’s last fling, Lisbon, 10 people, about £502 each before flights, and a 4-star hotel"></picture><figcaption><span class="n">2</span><b>Get a plan with the price each</b><p>Your must-dos first, then things that suit the group, a place to stay and what each person pays, day by day around when you arrive and leave. Change anything you like.</p></figcaption></figure></li>
     <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-partner-sm.webp 390w, img/app-partner.webp 780w" sizes="72vw"><img src="img/app-partner.webp" width="390" height="844" loading="lazy" decoding="async" alt="An activity’s page in the plan, with a Book on Viator button and the line: We may earn a commission. Your price is the same."></picture><figcaption><span class="n">3</span><b>Book with our partners</b><p>Where a partner sells it, the plan shows its button and price. You book on the partner’s own site.</p></figcaption></figure></li>
     <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-invite-sm.webp 390w, img/app-invite.webp 780w" sizes="72vw"><img src="img/app-invite.webp" width="390" height="844" loading="lazy" decoding="async" alt="The invite screen, with the group’s link to copy and share, and a separate link for the stag"></picture><figcaption><span class="n">4</span><b>Invite the group</b><p>One link for the group chat and one for the stag or hen. Friends see the plan and their share, and say which weekends work.</p></figcaption></figure></li>
     <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-kitty-sm.webp 390w, img/app-kitty.webp 780w" sizes="72vw"><img src="img/app-kitty.webp" width="390" height="844" loading="lazy" decoding="async" alt="The kitty on the trip: £52 left of £320, a Log a spend button and who has paid in"></picture><figcaption><span class="n">5</span><b>On the trip</b><p>Everyone puts into a kitty for rounds and taxis, and each spend is logged. Bills one person paid for the group go in too.</p></figcaption></figure></li>
     <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-settle-sm.webp 390w, img/app-settle.webp 780w" sizes="72vw"><img src="img/app-settle.webp" width="390" height="844" loading="lazy" decoding="async" alt="Settle up after the trip: what you owe and what you’re owed, with a list of payments to make"></picture><figcaption><span class="n">6</span><b>After the trip</b><p>The app works out who owes whom, with the fewest payments, and everyone pays the person they owe directly.</p></figcaption></figure></li>
    </ul>
    <p class="note">Screens from the app, showing two example trips. The names, prices and ratings in them are examples.</p>
-  </div>
- </section>
-
- <section style="padding-top:0">
-  <div class="wrap">
-   <p class="k">What’s in a plan</p>
-   <h2>Everything for the weekend, with a price on it</h2>
-   <div class="plan">
-    <div><b>Things to do</b><p>Your must-dos first, then activities that suit the group and the budget, and free things the place is known for.</p></div>
-    <div><b>A place to stay</b><p>Somewhere that fits the group and the budget: a hotel, an apartment or a hostel, with a guide price for your dates.</p></div>
-    <div><b>The cost per person</b><p>What each person pays for the stay, the activities, meals and nights out. Flights can be added once they’re chosen.</p></div>
-    <div><b>Day by day</b><p>Each day planned around when you arrive and leave, with dinners and a night out in the evenings.</p></div>
-   </div>
   </div>
  </section>
 
