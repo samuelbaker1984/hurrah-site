@@ -34,9 +34,11 @@ header{background:var(--violet);color:#fff;overflow:hidden}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:36px 0 64px}
 .hero h1{font-size:clamp(44px,7vw,76px);line-height:.96;letter-spacing:-.04em}
 .hero .lede{font-size:clamp(17px,2vw,20px);color:#E4DCFF;font-weight:500;margin-top:18px;max-width:30ch}
-.soon{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:var(--lime);color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:800;font-size:17px}
-.soon i{width:10px;height:10px;border-radius:5px;background:var(--ink);display:block}
-.free{margin-top:14px;color:#E4DCFF;font-size:15px;font-weight:600}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:var(--lime);color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:800;font-size:17px;text-decoration:none}
+.soon:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.free{margin-top:14px;color:#E4DCFF;font-size:15px;font-weight:600;max-width:42ch}
+.inv{display:inline-block;margin-top:8px;color:#E4DCFF;font-size:15px;font-weight:600}
+.inv:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
 .posters{position:relative;height:330px}
 .poster{position:absolute;width:190px;height:262px;border-radius:26px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 22px 40px rgba(25,8,90,.45);color:#fff}
 .poster small{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.85}
@@ -48,12 +50,6 @@ header{background:var(--violet);color:#fff;overflow:hidden}
 section{padding:64px 0}
 .k{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
 section h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin-top:8px;max-width:22ch}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;padding:0;list-style:none}
-.step{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line)}
-.num{width:40px;height:40px;border-radius:12px;background:var(--vt);color:var(--violet);display:flex;align-items:center;justify-content:center;font-family:'Bricolage',sans-serif;font-weight:800;font-size:19px}
-.step:nth-child(even) .num{background:var(--lime);color:var(--ink)}
-.step h3{font-size:21px;margin-top:16px}
-.step p{color:var(--muted);margin-top:6px;font-size:15.5px}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
 .why div{border-top:3px solid var(--violet);padding-top:14px}
 .why b{display:block;font-size:18px}
@@ -80,22 +76,25 @@ section h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin-top:8px;max-wi
 .btnmock b{display:block}
 .btnmock span{color:var(--muted);font-size:14.5px}
 .com{color:var(--muted);font-size:13px;margin-top:8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;max-width:640px;margin-top:24px;color:var(--muted);font-size:16px}
+.card p+p{margin-top:12px}
 footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
 footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer p+p{margin-top:6px}
 @media (max-width:760px){
  .hero{grid-template-columns:1fr;padding:12px 0 48px;gap:8px}
- .posters{height:290px;order:-1}
- .poster{width:160px;height:222px}
- .p1{left:calc(50% - 168px)}.p2{left:calc(50% - 4px)}
- .steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}
+ .posters{height:200px;margin-top:20px}
+ .poster{width:116px;height:160px;padding:13px;border-radius:18px;box-shadow:0 14px 28px rgba(25,8,90,.45)}
+ .poster small{font-size:9px}.poster b{font-size:17px;margin-top:4px}.poster em{font-size:11px;margin-top:8px;padding:4px 8px}
+ .p1{left:calc(50% - 118px);top:12px}.p2{left:calc(50% - 3px);top:30px}
+ .why{grid-template-columns:1fr}
  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:-22px;margin-right:-22px;padding:4px 22px 18px}
  .shot{flex:0 0 72%;scroll-snap-align:center}
  .shot img{border-radius:26px;border-width:5px}.shot b{font-size:17px}.shot p{font-size:15px}
  .partner{grid-template-columns:1fr}
  section{padding:48px 0}
 }
-@media (max-width:440px){.steps{grid-template-columns:1fr}.pill{display:none}}
+@media (max-width:440px){.pill{display:none}}
 </style>
 </head>
 <body>
@@ -109,8 +108,9 @@ footer p+p{margin-top:6px}
    <div>
     <h1>Plan a stag or hen do</h1>
     <p class="lede">Describe the weekend or paste in your group chat, and hurrah. makes a day-by-day plan with the price per person. Then send your friends one link to choose dates, say if they’re coming and pay you.</p>
-    <p class="soon"><i aria-hidden="true"></i>Coming to Google Play and the App Store in January 2027</p>
-    <p class="free">Planning is free.</p>
+    <a class="soon" href="#app">See how it works ↓</a>
+    <p class="free">Planning is free. Premium emails every place on your plan for you. Out on Google Play and the App Store in January 2027.</p>
+    <a class="inv" href="#invited">Been invited? Here’s what to do</a>
    </div>
    <div class="posters" aria-hidden="true">
     <div class="poster p1"><small>HEN · LISBON</small><b>Emma’s last fling</b><em>3 nights</em></div>
@@ -121,32 +121,19 @@ footer p+p{margin-top:6px}
 </header>
 
 <main>
- <section id="how">
+ <section id="app">
   <div class="wrap">
    <p class="k">How it works</p>
    <h2>From the first idea to settling up after the trip</h2>
-   <ol class="steps">
-    <li class="step"><span class="num">1</span><h3>Get a plan</h3><p>Paste in your group chat or describe the weekend. You get a day-by-day plan with the price per person, and you can change anything.</p></li>
-    <li class="step"><span class="num">2</span><h3>Invite the group</h3><p>Send one link. Friends see the plan and their price, choose dates and say if they’re coming.</p></li>
-    <li class="step"><span class="num">3</span><h3>Book and collect the money</h3><p>The app emails the places for you (Free emails the first, Premium emails them all). Each friend sees what they owe and by when, and pays you directly.</p></li>
-    <li class="step"><span class="num">4</span><h3>On the trip, and after</h3><p>Everyone has the plan on their phone, with a kitty and shared bills. From the last day, the app works out who owes whom.</p></li>
-   </ol>
-  </div>
- </section>
-
- <section id="app">
-  <div class="wrap">
-   <p class="k">See the app</p>
-   <h2>Every step, in the app</h2>
    <ul class="shots">
-    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-brief-sm.webp 390w, img/app-brief.webp 780w" sizes="72vw"><img src="img/app-brief.webp" width="390" height="844" loading="lazy" decoding="async" alt="The app’s first screen: a typed brief for a hen do in Lisbon, with who, people, where, when, budget and must-dos picked out underneath"></picture><figcaption><span class="n">1</span><b>Describe the weekend</b><p>Type it how you’d say it, or add your WhatsApp chat. The app picks out who’s going, where, when, the budget and the must-dos.</p></figcaption></figure></li>
-    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-plan-sm.webp 390w, img/app-plan.webp 780w" sizes="72vw"><img src="img/app-plan.webp" width="390" height="844" loading="lazy" decoding="async" alt="The plan screen: Emma’s last fling, Lisbon, 10 people, about £502 each before flights, and a 4-star hotel"></picture><figcaption><span class="n">2</span><b>Get a plan with the price each</b><p>Your must-dos first, then things that suit the group, a place to stay and what each person pays, day by day around when you arrive and leave. Change anything you like.</p></figcaption></figure></li>
-    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-partner-sm.webp 390w, img/app-partner.webp 780w" sizes="72vw"><img src="img/app-partner.webp" width="390" height="844" loading="lazy" decoding="async" alt="An activity’s page in the plan, with a Book on Viator button and the line: We may earn a commission. Your price is the same."></picture><figcaption><span class="n">3</span><b>Book with our partners</b><p>Where a partner sells it, the plan shows its button and price. You book on the partner’s own site.</p></figcaption></figure></li>
-    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-invite-sm.webp 390w, img/app-invite.webp 780w" sizes="72vw"><img src="img/app-invite.webp" width="390" height="844" loading="lazy" decoding="async" alt="The invite screen, with the group’s link to copy and share, and a separate link for the stag"></picture><figcaption><span class="n">4</span><b>Invite the group</b><p>One link for the group chat and one for the stag or hen. Friends see the plan and their share, and say which weekends work.</p></figcaption></figure></li>
-    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-kitty-sm.webp 390w, img/app-kitty.webp 780w" sizes="72vw"><img src="img/app-kitty.webp" width="390" height="844" loading="lazy" decoding="async" alt="The kitty on the trip: £52 left of £320, a Log a spend button and who has paid in"></picture><figcaption><span class="n">5</span><b>On the trip</b><p>Everyone puts into a kitty for rounds and taxis, and each spend is logged. Bills one person paid for the group go in too.</p></figcaption></figure></li>
-    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-settle-sm.webp 390w, img/app-settle.webp 780w" sizes="72vw"><img src="img/app-settle.webp" width="390" height="844" loading="lazy" decoding="async" alt="Settle up after the trip: what you owe and what you’re owed, with a list of payments to make"></picture><figcaption><span class="n">6</span><b>After the trip</b><p>The app works out who owes whom, with the fewest payments, and everyone pays the person they owe directly.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-brief-sm.webp 390w, img/app-brief.webp 780w" sizes="72vw"><img src="img/app-brief.webp" width="390" height="844" loading="lazy" decoding="async" alt="The app’s first screen: a typed brief for a hen do in Lisbon, with who, people, where, when, budget and must-dos picked out underneath"></picture><figcaption><span class="n">1</span><b>Describe the weekend</b><p>Type it, say it or paste in your WhatsApp chat.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-plan-sm.webp 390w, img/app-plan.webp 780w" sizes="72vw"><img src="img/app-plan.webp" width="390" height="844" loading="lazy" decoding="async" alt="The plan screen: Emma’s last fling, Lisbon, 10 people, about £502 each before flights, and a 4-star hotel"></picture><figcaption><span class="n">2</span><b>Get a plan with the price each</b><p>Your must-dos first, a place to stay, and what each person pays.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-partner-sm.webp 390w, img/app-partner.webp 780w" sizes="72vw"><img src="img/app-partner.webp" width="390" height="844" loading="lazy" decoding="async" alt="An activity’s page in the plan, with a Book on Viator button and the line: We may earn a commission. Your price is the same."></picture><figcaption><span class="n">3</span><b>Book with our partners</b><p>Where a partner sells it, book on their site at their price.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-invite-sm.webp 390w, img/app-invite.webp 780w" sizes="72vw"><img src="img/app-invite.webp" width="390" height="844" loading="lazy" decoding="async" alt="The invite screen, with the group’s link to copy and share, and a separate link for the stag"></picture><figcaption><span class="n">4</span><b>Invite the group</b><p>One link for the group chat, one for the stag or hen.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-kitty-sm.webp 390w, img/app-kitty.webp 780w" sizes="72vw"><img src="img/app-kitty.webp" width="390" height="844" loading="lazy" decoding="async" alt="The kitty on the trip: £52 left of £320, a Log a spend button and who has paid in"></picture><figcaption><span class="n">5</span><b>On the trip</b><p>A kitty for rounds and taxis, and shared bills as you go.</p></figcaption></figure></li>
+    <li class="shot"><figure><picture><source media="(max-width:760px)" srcset="img/app-settle-sm.webp 390w, img/app-settle.webp 780w" sizes="72vw"><img src="img/app-settle.webp" width="390" height="844" loading="lazy" decoding="async" alt="Settle up after the trip: what you owe and what you’re owed, with a list of payments to make"></picture><figcaption><span class="n">6</span><b>After the trip</b><p>Who owes whom, settled in the fewest payments.</p></figcaption></figure></li>
    </ul>
-   <p class="note">Screens from the app, showing two example trips. The names, prices and ratings in them are examples.</p>
+   <p class="note">Example trips: the names, prices and ratings are made up.</p>
   </div>
  </section>
 
@@ -156,9 +143,8 @@ footer p+p{margin-top:6px}
    <h2>How booking works</h2>
    <div class="partner">
     <ul>
-     <li><b>You book with the partner</b><p>When an activity or event is sold by one of our partners, such as Viator or Skiddle, the plan shows a button to book it on their site. You pay them, at their price.</p></li>
-     <li><b>We say so under every button</b><p>hurrah. may earn a commission when you book through these buttons. It doesn’t change what you pay, and we say so under every partner button.</p></li>
-     <li><b>Your details stay with you</b><p>Partner links never include your name, or anything that identifies you or your group.</p></li>
+     <li><b>You book with the partner</b><p>Where a partner such as Viator or Skiddle sells it, the plan shows a button to book on their site, at their price. We may earn a commission; your price is the same.</p></li>
+     <li><b>Your details stay with you</b><p>Partner links never include your name or anything that identifies you or your group.</p></li>
     </ul>
     <div class="offer" aria-label="How a partner offer looks in a plan">
      <span class="k">Book it</span>
@@ -174,9 +160,20 @@ footer p+p{margin-top:6px}
    <p class="k">Why hurrah.</p>
    <h2>For the person organising it</h2>
    <div class="why">
-    <div><b>Everything in one app</b><p>The plan, the guest list, the bills and who has paid are all in one app. Friends can answer and pay from a link, without downloading anything.</p></div>
-    <div><b>The price per person</b><p>Each plan shows what each person pays. Flights can be added as an estimate, as everyone books their own.</p></div>
-    <div><b>The stag or hen’s share</b><p>Choose whether they pay for themselves or the group pays for them. Everyone’s price changes to match.</p></div>
+    <div><b>Everything in one app</b><p>The plan, the guest list, the bills and who has paid.</p></div>
+    <div><b>The price per person</b><p>Flights can be added as an estimate, as everyone books their own.</p></div>
+    <div><b>The stag or hen’s share</b><p>They pay their own way, or the group covers them.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="invited" style="padding-top:0">
+  <div class="wrap">
+   <p class="k">For friends</p>
+   <h2>Been invited?</h2>
+   <div class="card">
+    <p>You don’t need the app. Open the link the organiser sent to see the plan and your share, pick the weekends that work and say if you’re coming.</p>
+    <p>The stag or hen gets their own link, and the organiser chooses whether it shows the plan or just the dates.</p>
    </div>
   </div>
  </section>
